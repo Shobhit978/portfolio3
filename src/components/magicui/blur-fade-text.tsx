@@ -18,11 +18,6 @@ interface BlurFadeTextProps {
   animateByCharacter?: boolean;
 }
 
-const defaultVariants = {
-  hidden: { y: 20, opacity: 0, filter: "blur(8px)" },
-  visible: { y: 0, opacity: 1, filter: "blur(0px)" },
-};
-
 export default function BlurFadeText({
   text,
   className,
@@ -38,9 +33,9 @@ export default function BlurFadeText({
 
   const variants = variant || {
     hidden: {
-      y: shouldReduceMotion ? 0 : yOffset,
+      y: yOffset,
       opacity: 0,
-      filter: shouldReduceMotion ? "none" : "blur(8px)",
+      filter: "blur(8px)",
     },
     visible: {
       y: 0,
@@ -49,17 +44,21 @@ export default function BlurFadeText({
     },
   };
 
+  const animation = isInView || shouldReduceMotion ? "visible" : "hidden";
+
   if (animateByCharacter) {
     return (
-      <div ref={ref} className={cn("inline-block", className)}>
+      <span ref={ref} className={cn("inline-block", className)}>
         {text.split("").map((char, index) => (
           <motion.span
             key={`${char}-${index}`}
+            data-blur-fade
             initial="hidden"
-            animate={isInView ? "visible" : "hidden"}
+            animate={animation}
             variants={variants}
             transition={{
               delay: shouldReduceMotion ? 0 : delay + index * characterDelay,
+              duration: shouldReduceMotion ? 0 : undefined,
               ease: "easeOut",
             }}
             className="inline-block"
@@ -67,24 +66,25 @@ export default function BlurFadeText({
             {char === " " ? "\u00A0" : char}
           </motion.span>
         ))}
-      </div>
+      </span>
     );
   }
 
   return (
-    <motion.p
+    <motion.span
       ref={ref}
+      data-blur-fade
       initial="hidden"
-      animate={isInView ? "visible" : "hidden"}
+      animate={animation}
       variants={variants}
       transition={{
         delay: shouldReduceMotion ? 0 : delay,
-        duration: 0.4,
+        duration: shouldReduceMotion ? 0 : 0.4,
         ease: "easeOut",
       }}
       className={cn(className)}
     >
       {text}
-    </motion.p>
+    </motion.span>
   );
 }

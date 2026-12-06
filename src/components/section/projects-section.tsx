@@ -28,7 +28,15 @@ export default function ProjectsSection() {
             <div className="group flex flex-col overflow-hidden rounded-xl border border-border h-full transition-all duration-300 hover:border-foreground/30 hover:shadow-md bg-card">
               <div className="relative overflow-hidden aspect-video bg-muted">
                 {project.image ? (
-                  <Image src={project.image} alt={`${project.title} preview`} fill className="object-cover transition-transform duration-300 group-hover:scale-105" sizes="(max-width: 768px) 100vw, 50vw" />
+                  <Image
+                    src={project.image}
+                    alt={`${project.title} preview`}
+                    width={project.image.width}
+                    height={project.image.height}
+                    loading="lazy"
+                    className="h-full w-full object-contain motion-safe:transition-transform motion-safe:duration-300 motion-safe:group-hover:scale-105"
+                    sizes="(min-width: 768px) 328px, (min-width: 704px) 672px, calc(100vw - 32px)"
+                  />
                 ) : (
                   <div className="flex h-full w-full items-center justify-center text-muted-foreground text-sm">No preview</div>
                 )}

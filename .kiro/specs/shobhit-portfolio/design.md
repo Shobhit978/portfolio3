@@ -15,7 +15,7 @@ The key architectural decision is to keep all personal data in one file (`src/da
 | Framework | Next.js 14 App Router | Matches reference; best-in-class SSG + image optimization |
 | Styling | Tailwind CSS + Shadcn UI | Reference uses it; minimal custom CSS needed |
 | Animations | Magic UI `BlurFade` + Framer Motion | Reference components; `prefers-reduced-motion` handled inside `BlurFade` |
-| Font | `next/font/google` → Geist Sans | Reference uses Geist; falls back to Inter |
+| Font | `next/font/local` → Inter | Bundle the Latin variable font with the app |
 | Theme | `next-themes` + Tailwind dark class | Instant FOUC-free toggle |
 | Data layer | `src/data/resume.tsx` typed constant | Single edit point; type-safe |
 | Skills display | Category groups with text badges | Resume has six distinct categories — flat list insufficient |
@@ -85,8 +85,8 @@ kiro_portfolio/
 │   ├── projects/
 │   │   ├── paws.png            # PAWS dashboard screenshot
 │   │   ├── foodbox.png         # Food Box screenshot
-│   │   └── voting.png          # Voting system illustration
-│   ├── me.jpg                  # Profile photo
+│   │   └── voting.jpg          # Voting system illustration
+│   ├── me.png                  # Profile photo
 │   ├── resume.pdf              # Downloadable resume
 │   └── favicon.ico             # SS initials favicon
 ├── tailwind.config.ts
@@ -108,7 +108,7 @@ export const DATA = {
   location: "Patna, Bihar, India",
   description: "MCA Student at NIT Patna | Aspiring Software Developer | Data Science & Machine Learning Enthusiast",
   summary: "...",          // About section paragraphs
-  avatarUrl: "/me.jpg",
+  avatarUrl: "/me.png",
   navbar: NavItem[],       // Dock navigation items
   contact: ContactData,    // Email, phone, social links
   education: EducationEntry[],
@@ -212,7 +212,7 @@ See the typed interfaces and `DATA` constant shape defined in the **Data Model**
 ### `app/layout.tsx`
 
 Responsibilities:
-- Load Geist Sans via `next/font/google`
+- Load Inter via `next/font/local`
 - Apply `suppressHydrationWarning` on `<html>` to prevent next-themes flicker
 - Wrap children in `ThemeProvider` from `next-themes` with `attribute="class"` and `defaultTheme="system"`
 - Render `<Navbar />` (floating dock) outside the main scroll container

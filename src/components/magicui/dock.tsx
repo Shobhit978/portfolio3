@@ -53,24 +53,24 @@ function DockIcon({
     [-iconDistance, 0, iconDistance],
     [
       iconSize,
-      shouldReduceMotion ? iconSize : iconMagnification,
+      iconMagnification,
       iconSize,
     ]
   );
 
   const width = useSpring(widthSync, {
-    mass: shouldReduceMotion ? 0 : 0.1,
-    stiffness: shouldReduceMotion ? 1000 : 150,
-    damping: shouldReduceMotion ? 1000 : 12,
+    mass: 0.1,
+    stiffness: 150,
+    damping: 12,
   });
 
   return (
     <motion.div
       ref={ref}
-      style={{ width }}
+      style={{ width: shouldReduceMotion ? iconSize : width }}
       onClick={onClick}
       className={cn(
-        "flex aspect-square cursor-pointer items-center justify-center rounded-full",
+        "flex max-w-10 aspect-square cursor-pointer items-center justify-center rounded-full sm:max-w-none",
         className
       )}
     >
@@ -87,18 +87,22 @@ function Dock({
   iconDistance = 140,
 }: DockProps) {
   const mouseX = useMotionValue(Infinity);
+  const shouldReduceMotion = useReducedMotion();
 
   return (
-    <motion.div
-      onMouseMove={(e) => mouseX.set(e.pageX)}
+    <nav
+      aria-label="Portfolio"
+      onMouseMove={(e) => {
+        if (!shouldReduceMotion) mouseX.set(e.clientX);
+      }}
       onMouseLeave={() => mouseX.set(Infinity)}
       className={cn(
-        "mx-auto flex h-14 w-fit items-end gap-2 rounded-2xl border border-border bg-background/80 px-4 pb-2 shadow-lg backdrop-blur-md",
+        "mx-auto grid w-fit grid-cols-6 place-items-center gap-1 rounded-2xl border border-border bg-background/80 p-2 shadow-lg backdrop-blur-md sm:flex sm:h-20 sm:items-end sm:gap-2 sm:px-4",
         className
       )}
     >
       {React.Children.map(children, (child) => {
-        if (React.isValidElement(child)) {
+        if (React.isValidElement(child) && child.type === DockIcon) {
           return React.cloneElement(child as React.ReactElement<DockIconProps>, {
             mouseX,
             iconSize,
@@ -108,7 +112,7 @@ function Dock({
         }
         return child;
       })}
-    </motion.div>
+    </nav>
   );
 }
 

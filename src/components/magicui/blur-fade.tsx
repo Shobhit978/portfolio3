@@ -1,6 +1,6 @@
 "use client";
 
-import { AnimatePresence, motion, useInView, useReducedMotion } from "framer-motion";
+import { motion, useInView, useReducedMotion } from "framer-motion";
 import { useRef } from "react";
 
 interface BlurFadeProps {
@@ -36,9 +36,9 @@ export default function BlurFade({
 
   const defaultVariants = {
     hidden: {
-      y: shouldReduceMotion ? 0 : yOffset,
+      y: yOffset,
       opacity: 0,
-      filter: shouldReduceMotion ? "none" : `blur(${blur})`,
+      filter: `blur(${blur})`,
     },
     visible: {
       y: 0,
@@ -50,22 +50,20 @@ export default function BlurFade({
   const combinedVariants = variant || defaultVariants;
 
   return (
-    <AnimatePresence>
-      <motion.div
-        ref={ref}
-        initial="hidden"
-        animate={isInView ? "visible" : "hidden"}
-        exit="hidden"
-        variants={combinedVariants}
-        transition={{
-          delay: shouldReduceMotion ? 0 : delay,
-          duration: shouldReduceMotion ? 0 : duration,
-          ease: "easeOut",
-        }}
-        className={className}
-      >
-        {children}
-      </motion.div>
-    </AnimatePresence>
+    <motion.div
+      ref={ref}
+      data-blur-fade
+      initial="hidden"
+      animate={isInView || shouldReduceMotion ? "visible" : "hidden"}
+      variants={combinedVariants}
+      transition={{
+        delay: shouldReduceMotion ? 0 : delay,
+        duration: shouldReduceMotion ? 0 : duration,
+        ease: "easeOut",
+      }}
+      className={className}
+    >
+      {children}
+    </motion.div>
   );
 }

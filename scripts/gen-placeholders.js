@@ -1,6 +1,5 @@
 const sharp = require('sharp');
 const fs = require('fs');
-const path = require('path');
 
 async function main() {
   fs.mkdirSync('public/projects', { recursive: true });

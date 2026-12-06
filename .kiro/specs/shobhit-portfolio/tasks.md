@@ -19,7 +19,7 @@ Ten task groups covering project scaffolding, global styles, centralized data, M
     _Requirements: 1.4_
 
 - [x] 2. Configure global styles, fonts and theme
-  - [x] 2.1 Load Geist Sans via `next/font/google` in `app/layout.tsx` and apply the font variable to `<html>`
+  - [x] 2.1 Load Inter via `next/font/local` in `app/layout.tsx` and apply the font variable to `<html>`
     _Requirements: 2.2_
   - [x] 2.2 Write `app/globals.css` with full Shadcn UI CSS variable set for `:root` and `.dark`; neutral palette only; `html { scroll-behavior: smooth; }` and `@keyframes wave`
     _Requirements: 2.1, 2.4_
@@ -89,9 +89,9 @@ Ten task groups covering project scaffolding, global styles, centralized data, M
     _Requirements: 10.1, 10.2, 10.3, 10.4, 10.5_
 
 - [x] 8. Add static assets
-  - [x] 8.1 Place profile photo at `public/me.jpg`
+  - [x] 8.1 Place profile photo at `public/me.png`
     _Requirements: 3.4_
-  - [x] 8.2 Place project screenshots at `public/projects/paws.png`, `public/projects/foodbox.png`, `public/projects/voting.png`
+  - [x] 8.2 Place project previews at `public/projects/paws.png`, `public/projects/foodbox.png`, `public/projects/voting.jpg`
     _Requirements: 8.3, 8.4_
   - [x] 8.3 Place resume PDF at `public/resume.pdf`
     _Requirements: 14.1, 14.2_
@@ -100,32 +100,31 @@ Ten task groups covering project scaffolding, global styles, centralized data, M
   - [x] 8.5 Generate `public/og-image.png` (1200×630) for Open Graph preview (optional)
     _Requirements: 2.8, 13.2_
 
-- [ ] 9. SEO, performance and accessibility checks
-  - [-] 9.1 Verify all `next/image` usages have explicit width, height and non-empty alt props
+- [x] 9. SEO, performance and accessibility checks
+  - [x] 9.1 Verify all `next/image` usages have explicit width, height and non-empty alt props
     _Requirements: 13.3_
-  - [-] 9.2 Confirm `loading="lazy"` on all images except the hero avatar
+  - [x] 9.2 Confirm `loading="lazy"` on all images except the hero avatar
     _Requirements: 13.4_
-  - [-] 9.3 Test keyboard navigation: Tab through dock items, Enter activates links, focus rings visible
+  - [x] 9.3 Test keyboard navigation: Tab through dock items, Enter activates links, focus rings visible
     _Requirements: 10.4_
-  - [ ] 9.4 Confirm `prefers-reduced-motion` disables BlurFade and dock spring animations using browser DevTools emulation
+  - [x] 9.4 Confirm `prefers-reduced-motion` disables BlurFade and dock spring animations using browser DevTools emulation
     _Requirements: 12.3_
 
-- [ ] 10. Build verification and cleanup
-  - [~] 10.1 Run `npx tsc --noEmit` and resolve all TypeScript errors
+- [x] 10. Build verification and cleanup
+  - [x] 10.1 Run `npx tsc --noEmit` and resolve all TypeScript errors
     _Requirements: 1.7_
-  - [~] 10.2 Run `npm run build` and confirm zero build errors and zero hydration warnings in the browser console
+  - [x] 10.2 Run `npm run build` and confirm zero build errors and zero hydration warnings in the browser console
     _Requirements: 1.7, 2.5_
-  - [~] 10.3 Run `npm run dev`, open `localhost:3000`, verify every section renders correctly in both dark and light modes on desktop and mobile viewports
+  - [x] 10.3 Run the Next.js development server and verify every section renders in both dark and light modes on desktop and mobile viewports
     _Requirements: 2.1, 2.5, 2.6_
-  - [~] 10.4 Confirm no horizontal scrollbar at any viewport width
+  - [x] 10.4 Confirm no horizontal scrollbar at any viewport width
     _Requirements: 13.5_
-  - [~] 10.5 Write `README.md` with installation steps, customization guide for `src/data/resume.tsx` and Vercel deployment instructions
+  - [x] 10.5 Write `README.md` with installation steps, customization guide for `src/data/resume.tsx` and Vercel deployment instructions
     _Requirements: 1.6_
 
 ## Notes
 
 - Task 8.5 (OG image) is optional (`*`); the portfolio is fully functional without it.
-- Tasks 8.1–8.3 require Shobhit to place his actual files; the implementation task creates the correct path and `next/image` references so only the file drop is needed.
 - All section components are independent once tasks 3 and 4 are complete, so tasks 6.1–6.7 can be built in parallel.
 - The Experience section is intentionally omitted from task 6 because `DATA.work` is empty and the component is not needed.
 

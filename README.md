@@ -1,36 +1,24 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Shobhit Singh Portfolio
 
-## Getting Started
+A single-page Next.js portfolio with education, skills, projects, achievements, and contact information.
 
-First, run the development server:
+## Run locally
 
-```bash
+Install Node.js 20.9 or newer and npm, then run:
+
+```sh
+npm ci
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [localhost:3000](http://localhost:3000). Run `npm run lint` and `npx tsc --noEmit` for static checks, then `npm run build` for a production build. Preview that build with `npm start`.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Customize the portfolio
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Edit [src/data/resume.tsx](src/data/resume.tsx) to update the introduction, education, skills, projects, achievements, and contact links. Project cards show source and live-site links when URLs are supplied.
 
-## Learn More
+The site uses Inter, configured in `src/app/layout.tsx`. Replace `public/me.png` to update the profile photo, the files in `public/projects/` to update the project previews, and `public/resume.pdf` to update the résumé. Project previews retain their aspect ratios within 16:9 frames. If an asset filename changes, update its reference in `src/data/resume.tsx`. Update the site URL and social metadata in `src/app/layout.tsx` and replace `public/og-image.png` if the site's name or branding changes.
 
-To learn more about Next.js, take a look at the following resources:
+## Deploy to Vercel
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Push the repository to your Git provider, then import it as a project in Vercel. Keep the detected Next.js preset and deploy from the repository root. After adding your production domain, verify that the site URL, social preview, and resume link work on the deployed site.

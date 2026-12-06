@@ -1,5 +1,9 @@
 import { LucideIcon } from "lucide-react";
+import type { StaticImageData } from "next/image";
 import React from "react";
+import foodBoxPreview from "../../public/projects/foodbox.png";
+import pawsPreview from "../../public/projects/paws.png";
+import votingPreview from "../../public/projects/voting.jpg";
 
 import {
   HomeIcon,
@@ -75,7 +79,7 @@ export interface ProjectEntry {
   description: string;
   technologies: string[];
   links: ProjectLink[];
-  image: string;
+  image: StaticImageData | "";
   video?: string;
 }
 
@@ -112,7 +116,7 @@ export const DATA: ResumeData = {
   location: "Patna, Bihar, India",
   description: "MCA Student at NIT Patna | Aspiring Software Developer | Data Science & Machine Learning Enthusiast",
   summary: "I am currently pursuing a Master of Computer Applications (MCA) in Data Science and Informatics at the National Institute of Technology, Patna. I have a background in Computer Science and a strong interest in software development, data analysis and artificial intelligence.\n\nI enjoy learning new technologies and building practical projects that solve real-world problems. My goal is to create useful, reliable and accessible digital solutions while continuously improving my technical and problem-solving skills.",
-  avatarUrl: "/me.jpg",
+  avatarUrl: "/me.png",
   navbar: [
     { href: "/#hero", icon: HomeIcon, label: "Home" },
     { href: "/#about", icon: UserIcon, label: "About" },
@@ -229,7 +233,7 @@ export const DATA: ResumeData = {
         "Built using 2,000+ real project records from MoSPI (Ministry of Statistics and Programme Implementation, Government of India), PAWS flags public infrastructure projects at risk of going over budget or schedule. An ML model comparing actual spending vs. work completed achieves a reported 91% accuracy on delay prediction. The dashboard surfaces extra costs and estimated delays in months, helping teams prioritize where to act first.",
       technologies: ["Python", "Flask", "React", "scikit-learn", "Bootstrap", "MUI X Charts"],
       links: [],
-      image: "/projects/paws.png",
+      image: pawsPreview,
       video: undefined,
     },
     {
@@ -241,7 +245,7 @@ export const DATA: ResumeData = {
         "A web-based food ordering application where users can browse a live menu and place orders online. Features Java-based user authentication and session management, a responsive HTML/CSS/JavaScript front end, and a MySQL database that tracks users, orders and menu items. Designed to simplify online food ordering for small restaurants.",
       technologies: ["Java", "JavaScript", "HTML", "CSS", "MySQL"],
       links: [],
-      image: "/projects/foodbox.png",
+      image: foodBoxPreview,
       video: undefined,
     },
     {
@@ -253,7 +257,7 @@ export const DATA: ResumeData = {
         "A digital voting platform built with Java Servlets to handle backend logic and vote validation. Uses JDBC for secure database connectivity to Oracle SQL, with SQL transactions ensuring data consistency. Aims to reduce manual voting overhead and improve accessibility for organized elections.",
       technologies: ["Java", "JDBC", "Oracle SQL", "HTML", "CSS"],
       links: [],
-      image: "/projects/voting.png",
+      image: votingPreview,
       video: undefined,
     },
   ],

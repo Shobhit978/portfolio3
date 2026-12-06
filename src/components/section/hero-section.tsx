@@ -27,11 +27,9 @@ export default function HeroSection() {
               className="text-3xl font-bold tracking-tight sm:text-4xl xl:text-5xl"
               text="Hi, I'm Shobhit"
             />
-            <BlurFade delay={BLUR_FADE_DELAY * 2}>
-              <span className="wave text-3xl sm:text-4xl xl:text-5xl" aria-hidden="true">
-                👋
-              </span>
-            </BlurFade>
+            <span className="wave text-3xl sm:text-4xl xl:text-5xl" aria-hidden="true">
+              👋
+            </span>
           </h1>
 
           <BlurFadeText
@@ -88,7 +86,12 @@ export default function HeroSection() {
           className="flex-shrink-0 flex justify-center md:justify-end"
         >
           <Avatar className="size-24 border-2 border-border shadow-md ring-2 ring-muted md:size-28">
-            <AvatarImage src={DATA.avatarUrl} alt={DATA.name} />
+            <AvatarImage
+              src={DATA.avatarUrl}
+              alt={DATA.name}
+              loading="eager"
+              className="object-[center_35%]"
+            />
             <AvatarFallback className="text-lg font-bold">
               {DATA.initials}
             </AvatarFallback>

@@ -39,7 +39,7 @@ export default function Navbar() {
                     <Link
                       href={item.href}
                       aria-label={item.label}
-                      className="flex size-full items-center justify-center rounded-full text-foreground transition-colors hover:bg-muted"
+                      className="flex size-full items-center justify-center rounded-full text-foreground transition-colors hover:bg-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground"
                     />
                   }
                 >
@@ -53,7 +53,7 @@ export default function Navbar() {
           );
         })}
 
-        <Separator orientation="vertical" className="h-8 mx-1 self-center" />
+        <Separator orientation="vertical" className="mx-1 hidden h-8 self-end mb-1 sm:block" />
 
         {/* External links */}
         {EXTERNAL_SECTION.map((item) => {
@@ -71,7 +71,7 @@ export default function Navbar() {
                       target={isExternal ? "_blank" : undefined}
                       rel={isExternal ? "noopener noreferrer" : undefined}
                       aria-label={item.label}
-                      className="flex size-full items-center justify-center rounded-full text-foreground transition-colors hover:bg-muted"
+                      className="flex size-full items-center justify-center rounded-full text-foreground transition-colors hover:bg-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground"
                     />
                   }
                 >
@@ -85,22 +85,11 @@ export default function Navbar() {
           );
         })}
 
-        <Separator orientation="vertical" className="h-8 mx-1 self-center" />
+        <Separator orientation="vertical" className="mx-1 hidden h-8 self-end mb-1 sm:block" />
 
         {/* Theme toggle */}
         <DockIcon>
-          <Tooltip>
-            <TooltipTrigger
-              render={
-                <span className="flex size-full items-center justify-center rounded-full" />
-              }
-            >
-              <ThemeToggle />
-            </TooltipTrigger>
-            <TooltipContent side="top" sideOffset={8}>
-              <p>Toggle Theme</p>
-            </TooltipContent>
-          </Tooltip>
+          <ThemeToggle />
         </DockIcon>
       </Dock>
     </div>

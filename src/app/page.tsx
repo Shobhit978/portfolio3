@@ -8,7 +8,7 @@ import ContactSection from "@/components/section/contact-section";
 
 export default function Page() {
   return (
-    <main className="min-h-dvh flex flex-col gap-14 pb-28 pt-8 px-4">
+    <main className="min-h-dvh flex flex-col gap-14 px-4 pt-8 pb-36 sm:pb-28">
       <section id="hero">
         <HeroSection />
       </section>
